@@ -1,0 +1,63 @@
+# ============================================================
+# .gitignore — Proyecto TFG análisis de marcha HNTi
+# IMPORTANTE: excluye datos clínicos, vídeos y ficheros pesados
+# ============================================================
+
+# --- DATOS CLÍNICOS Y SENSIBLES (NUNCA subir) ---
+# Vídeos de pacientes
+*.mp4
+*.avi
+*.mov
+*.mkv
+# Datos 3D / keypoints de pacientes
+*.pkl
+*.npy
+pkls/
+pkls_paciente/
+pkls_pacientes/
+datos_pacientes/
+videos/
+frames_10fps/
+# CSVs con datos clínicos de pacientes
+*parametros_clinicos*.csv
+*pacientes*.csv
+catalogo*.csv
+
+# --- MODELOS Y PESOS (pesados, instalar aparte) ---
+*.pt
+*.pth
+*.task
+*.onnx
+modelos/
+checkpoints/
+weights/
+
+# --- ENTORNOS Y CACHÉ DE PYTHON ---
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- SALIDAS GENERADAS ---
+outputs/
+output/
+resultados_validacion/
+*.log
+
+# --- SISTEMA OPERATIVO / EDITOR ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- TEMPORALES ---
+*_temp.py
+_*.py
+*.tmp
+para hacer.txt

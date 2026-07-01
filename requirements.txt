@@ -1,0 +1,26 @@
+# ============================================================
+# Dependencias principales — TFG análisis de marcha HNTi
+# Python 3.10+
+# ============================================================
+# Nota: YOLO11 (ultralytics) y HMR2/4D-Humans se instalan por
+# separado siguiendo sus repositorios oficiales.
+
+# --- Cálculo numérico y datos ---
+numpy==1.24.4
+pandas==1.4.1
+scipy==1.10.1
+
+# --- Visión por computador e imagen ---
+opencv-python-headless==4.8.0.74
+Pillow==9.0.1
+
+# --- Aprendizaje profundo (BiLSTM) ---
+torch>=2.0.0
+scikit-learn>=1.2.0
+
+# --- Visualización ---
+matplotlib==3.5.1
+
+# --- Utilidades ---
+tqdm==4.66.1
+PyYAML==6.0
