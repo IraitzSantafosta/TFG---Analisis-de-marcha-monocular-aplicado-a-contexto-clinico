@@ -10,6 +10,17 @@ Dirección: Unai Elordi Hidalgo y Elsa Fernández Gómez de Segura.
 
 ---
 
+<!-- DEMO VISUAL: para insertar el GIF del esqueleto 3D avanzando, sube el
+     archivo a docs/demo.gif y descomenta la línea de imagen de abajo. -->
+<!-- ![Reconstrucción 3D de la marcha avanzando con la velocidad real del paciente](docs/demo.gif) -->
+
+<p align="center">
+  <em>Reconstrucción 3D de la marcha a partir de un vídeo monocular:<br>
+  el esqueleto avanza con la velocidad real del paciente.</em>
+</p>
+
+---
+
 ## Resumen
 
 Este repositorio contiene la implementación de un sistema de análisis cuantitativo
@@ -104,6 +115,47 @@ las instrucciones de sus repositorios oficiales:
 
 - YOLO11 (Ultralytics): https://github.com/ultralytics/ultralytics
 - 4D-Humans / HMR2: https://github.com/shubham-goel/4D-Humans
+
+---
+
+## Estructura de datos esperada
+
+Los datos clínicos **no se incluyen** en el repositorio. Para ejecutar el pipeline
+con datos propios, se espera la siguiente organización (rutas relativas configurables
+al inicio de cada script):
+
+```
+datos/
+├── yolo/
+│   └── keypoints_json/
+│       └── <video>_keypoints.json     # salida de YOLO11: 17 keypoints por frame
+├── homografias/
+│   └── <video>_homografia.json        # matriz H 3x3 (píxeles → cm)
+└── frames/
+    └── <video>/frame_XXXX.png         # frames para calibración
+
+pkls_paciente/
+└── <video>/
+    └── frame_XXXX_0.pkl               # esqueleto 3D HMR2 (pred_keypoints_3d)
+
+etiquetas/
+└── <video>_labels.csv                 # columnas: frame, fase (0-4)
+
+features/
+└── <video>_features.csv               # las 11 features biomecánicas
+
+resultados/
+└── parametros_clinicos_hnti.csv       # CSV maestro de salida
+```
+
+**Formatos:**
+
+- **keypoints JSON:** `{"metricas": {"resolucion": "WxH", "fps": 30.0}, "frames": [{"15": {"x":.., "y":.., "vis":..}, "16": {...}}, ...]}` (índices COCO: 15 = tobillo izq., 16 = tobillo der.).
+- **homografía JSON:** `{"homografia_aplicable": true, "H": [[...],[...],[...]]}`.
+- **PKL 3D:** diccionario con la clave `pred_keypoints_3d`, array `(45, 3)` en metros (sistema SMPL). Índices de tobillo: 11 (der.), 14 (izq.).
+- **etiquetas CSV:** columnas `frame` y `fase` (0=Sentado, 1=Levantándose, 2=Caminando, 3=Girando, 4=Sentándose).
+
+La parte **reproducible públicamente** es la validación sobre GPJATK: `validacion/descargar_gpjatk.py` descarga el dataset y `validacion/validacion_parametros_sagital.py` reproduce el MAE de 0,171 s frente a Vicon, sin necesidad de datos clínicos.
 
 ---
 
